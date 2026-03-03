@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveConnect - Find Your Match</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff4b91;
+            --secondary-color: #ff8dc7;
+            --background-color: #ffffff;
+            --surface-color: #f8f9fa;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #ff4b91, #ff8dc7);
+            --like-color: #1877f2;
+            --comment-color: #42b883;
+            --share-color: #e44d26;
+            --message-color: #0084ff;
+            --warning-color: #ff9500;
+            --success-color: #34c759;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            --primary-color: #ff6ba9;
+            --secondary-color: #ffa5d3;
+            --background-color: #0f0f0f;
+            --surface-color: #1a1a1a;
+            --text-color: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--gradient);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 3-Dot Menu */
+        .menu-container {
+            position: relative;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--surface-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            display: none;
+            z-index: 1001;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--background-color);
+        }
+
+        .dropdown-item.danger {
+            color: #ff4444;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Page Container */
+        .page-container {
+            display: none;
+        }
+
+        .page-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page - Discovery */
+        .discovery-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .discovery-header h1 {
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Advanced Filters */
+        .advanced-filters {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Profiles Grid */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .profile-card {
+            background: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            padding: 1.5rem;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-age {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .profile-distance {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .profile-bio {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-tag {
+            background: var(--background-color);
+            color: var(--text-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            color: var(--text-color);
+        }
+
+        .action-btn:hover {
+            background: var(--background-color);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.liked {
+            color: var(--like-color);
+        }
+
+        .action-btn .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Reels Page */
+        .reels-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .reels-sidebar {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--shadow);
+        }
+
+        .reels-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .reel-card {
+            background: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .reel-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .reel-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reel-user-info {
+            flex: 1;
+        }
+
+        .reel-user-name {
+            font-weight: 600;
+        }
+
+        .reel-timestamp {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .reel-privacy-badge {
+            background: var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .reel-video-container {
+            position: relative;
+            background: black;
+            aspect-ratio: 9/16;
+            max-height: 600px;
+        }
+
+        .reel-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reel-actions-right {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .reel-action-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .reel-action-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .reel-stats {
+            color: white;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.25rem;
+        }
+
+        .reel-caption {
+            padding: 1rem 1.5rem;
+        }
+
+        /* Messages Page */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            height: calc(100vh - 180px);
+        }
+
+        .conversations-list {
+            background: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conversations-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .conversations-search {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .conversations-scroll {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .conversation-item:hover {
+            background: var(--background-color);
+        }
+
+        .conversation-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .conversation-item.active .conversation-last-message,
+        .conversation-item.active .conversation-time {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .conversation-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-last-message {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-time {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .conversation-unread {
+            background: var(--primary-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .chat-container {
+            background: var(--surface-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-user-info {
+            flex: 1;
+        }
+
+        .chat-user-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .chat-user-status {
+            color: var(--success-color);
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 1rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+
+        .chat-input-container {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--background-color);
+            color: var(--text-color);
+            resize: none;
+            font-family: inherit;
+            height: 50px;
+        }
+
+        .chat-send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Profile Page */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .profile-sidebar {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .profile-avatar-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .profile-name-large {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-location {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .profile-section {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .about-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .about-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .about-value {
+            font-weight: 500;
+        }
+
+        /* Interests Grid */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .interest-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Settings Page */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .settings-sidebar {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .settings-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .settings-menu-item {
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .settings-menu-item:hover {
+            background: var(--background-color);
+        }
+
+        .settings-menu-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .settings-content {
+            background: var(--surface-color);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-group {
+            margin-bottom: 2rem;
+        }
+
+        .settings-group-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: background 0.3s;
+            margin-bottom: 0.5rem;
+        }
+
+        .setting-item:hover {
+            background: var(--background-color);
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Select Styling */
+        .select-wrapper {
+            position: relative;
+            width: 200px;
+        }
+
+        .select-wrapper select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .select-wrapper::after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: var(--text-secondary);
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .danger-title {
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        .danger-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .danger-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .danger-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Edit Profile */
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Upload Button */
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Verification Badge */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .active {
+            display: block !important;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 75, 145, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--background-color);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .messages-container,
+            .profile-container,
+            .settings-container,
+            .reels-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Notifications */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .auth-container {
+            background: var(--background-color);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .auth-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--background-color);
+            padding: 0 1rem;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .social-btn {
+            background: var(--background-color);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+        .google-btn {
+            color: #db4437;
+        }
+
+        .phone-btn {
+            color: #34a853;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .auth-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Messenger Floating Button */
+        .messenger-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--message-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+
+        .messenger-float:hover {
+            transform: scale(1.1);
+        }
+
+        .messenger-float i {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                LoveConnect
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#discover" class="nav-link" data-page="discover">
+                    <i class="fas fa-compass"></i> Discover
+                </a>
+                <a href="#reels" class="nav-link" data-page="reels">
+                    <i class="fas fa-video"></i> Reels
+                </a>
+                <a href="#messages" class="nav-link" data-page="messages">
+                    <i class="fas fa-comments"></i> Messages
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="#profile" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="menu-container">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <span class="notification-badge">1</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#settings" class="dropdown-item" data-page="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#edit-profile" class="dropdown-item" data-page="edit-profile">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </a>
+                    <a href="#premium" class="dropdown-item">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </a>
+                    <a href="#verification" class="dropdown-item">
+                        <i class="fas fa-check-circle"></i> Get Verified
+                    </a>
+                    <a href="#privacy" class="dropdown-item">
+                        <i class="fas fa-shield-alt"></i> Privacy Center
+                    </a>
+                    <a href="#help" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i> Help & Support
+                    </a>
+                    <div class="dropdown-item danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messenger Floating Button -->
+    <div class="messenger-float" id="messengerFloat">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge">5</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Home Page -->
+        <div class="page-container active" id="homePage">
+            <div class="discovery-header">
+                <h1>Find Your Perfect Match</h1>
+                <p>Connect with people who share your interests and values</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="filter-grid" style="margin-bottom: 2rem;">
+                <div class="filter-group">
+                    <label>Online Now</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--success-color);">1,243</div>
+                </div>
+                <div class="filter-group">
+                    <label>New Matches Today</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">24</div>
+                </div>
+                <div class="filter-group">
+                    <label>Messages Waiting</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--message-color);">8</div>
+                </div>
+                <div class="filter-group">
+                    <label>Profile Views</label>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning-color);">156</div>
+                </div>
+            </div>
+
+            <!-- Advanced Filters -->
+            <div class="advanced-filters">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>Looking For</label>
+                        <select>
+                            <option value="">Relationship</option>
+                            <option value="friendship">Friendship</option>
+                            <option value="casual">Casual Dating</option>
+                            <option value="marriage">Marriage</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Age Range</label>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="number" placeholder="18" min="18" max="80" style="flex: 1;">
+                            <span style="line-height: 2.5;">-</span>
+                            <input type="number" placeholder="35" min="18" max="80" style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>District</label>
+                        <select id="districtFilter">
+                            <option value="">All Districts</option>
+                            <option value="rangpur">Rangpur</option>
+                            <option value="natore">Natore</option>
+                            <option value="dhaka">Dhaka</option>
+                            <option value="chittagong">Chittagong</option>
+                            <option value="sylhet">Sylhet</option>
+                            <option value="khulna">Khulna</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Education</label>
+                        <select>
+                            <option value="">Any Education</option>
+                            <option value="highschool">High School</option>
+                            <option value="bachelors">Bachelor's Degree</option>
+                            <option value="masters">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Clear All
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i> Find Matches
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profiles Grid -->
+            <div class="profiles-grid" id="profilesGrid">
+                <!-- Profiles will be loaded here -->
+            </div>
+
+            <!-- Load More -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" style="padding: 1rem 3rem;">
+                    <i class="fas fa-sync-alt"></i> Load More Profiles
+                </button>
+            </div>
+        </div>
+
+        <!-- Discover Page -->
+        <div class="page-container" id="discoverPage">
+            <h1 style="margin-bottom: 2rem;">Discover People</h1>
+            <!-- Similar to Home Page but with different sorting -->
+        </div>
+
+        <!-- Reels Page -->
+        <div class="page-container" id="reelsPage">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Reels</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                    <button class="btn btn-primary" id="uploadReelBtn">
+                        <i class="fas fa-plus"></i> Upload Reel
+                    </button>
+                </div>
+            </div>
+
+            <div class="reels-container">
+                <div class="reels-sidebar">
+                    <h3 style="margin-bottom: 1rem;">Reels For You</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="padding: 0.75rem; background: var(--background-color); border-radius: 10px; cursor: pointer;">
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Trending in Rangpur</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">125 new reels</div>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--background-color); border-radius: 10px; cursor: pointer;">
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Popular Near You</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">89 new reels</div>
+                        </div>
+                        <div style="padding: 0.75rem; background: var(--background-color); border-radius: 10px; cursor: pointer;">
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Verified Users</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary);">45 new reels</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reels-feed" id="reelsFeed">
+                    <!-- Reels will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div class="page-container" id="messagesPage">
+            <h1 style="margin-bottom: 2rem;">Messages</h1>
+            <div class="messages-container">
+                <div class="conversations-list">
+                    <div class="conversations-header">
+                        <input type="text" class="conversations-search" placeholder="Search conversations...">
+                    </div>
+                    <div class="conversations-scroll" id="conversationsList">
+                        <!-- Conversations will be loaded here -->
+                    </div>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop" 
+                             alt="Sarah" class="conversation-avatar">
+                        <div class="chat-user-info">
+                            <div class="chat-user-name">Sarah Islam</div>
+                            <div class="chat-user-status">Online</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                    <div class="chat-input-container">
+                        <textarea class="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                        <button class="chat-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page-container" id="profilePage">
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" 
+                             alt="Your Profile" class="profile-avatar">
+                        <div class="profile-name-large">John Doe</div>
+                        <div class="profile-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Natore, Bangladesh</span>
+                        </div>
+                        <div class="verified-badge">
+                            <i class="fas fa-check"></i>
+                            Verified Profile
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">245</div>
+                            <div class="stat-label">Matches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1.2K</div>
+                            <div class="stat-label">Likes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">89</div>
+                            <div class="stat-label">Reels</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-block">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        <button class="btn btn-secondary btn-block">
+                            <i class="fas fa-share-alt"></i> Share Profile
+                        </button>
+                        <button class="btn btn-secondary btn-block">
+                            <i class="fas fa-qrcode"></i> QR Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-main">
+                    <!-- About Section -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <div class="section-title">About Me</div>
+                        </div>
+                        <div class="about-grid">
+                            <div class="about-item">
+                                <div class="about-label">Age</div>
+                                <div class="about-value">28 years</div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-label">Height</div>
+                                <div class="about-value">5'10" (178 cm)</div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-label">Education</div>
+                                <div class="about-value">Master's Degree</div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-label">Profession</div>
+                                <div class="about-value">Software Engineer</div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-label">Religion</div>
+                                <div class="about-value">Islam</div>
+                            </div>
+                            <div class="about-item">
+                                <div class="about-label">Marital Status</div>
+                                <div class="about-value">Never Married</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1.5rem;">
+                            <div class="about-label" style="margin-bottom: 0.5rem;">Bio</div>
+                            <div>Passionate about technology, photography, and outdoor adventures. Looking for someone to share life's beautiful moments with.</div>
+                        </div>
+                    </div>
+
+                    <!-- Interests Section -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <div class="section-title">Interests & Hobbies</div>
+                        </div>
+                        <div class="interests-grid">
+                            <span class="interest-tag">Photography</span>
+                            <span class="interest-tag">Hiking</span>
+                            <span class="interest-tag">Coding</span>
+                            <span class="interest-tag">Music</span>
+                            <span class="interest-tag">Travel</span>
+                            <span class="interest-tag">Cooking</span>
+                            <span class="interest-tag">Reading</span>
+                            <span class="interest-tag">Fitness</span>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Section -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <div class="section-title">Photo Gallery</div>
+                        </div>
+                        <div class="gallery-grid">
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=400&h=400&fit=crop" alt="Gallery 1">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=400&h=400&fit=crop" alt="Gallery 2">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=400&h=400&fit=crop" alt="Gallery 3">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="Gallery 4">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page-container" id="settingsPage">
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <div class="settings-menu">
+                        <a href="#account" class="settings-menu-item active" data-settings="account">
+                            <i class="fas fa-user-cog"></i> Account
+                        </a>
+                        <a href="#privacy" class="settings-menu-item" data-settings="privacy">
+                            <i class="fas fa-shield-alt"></i> Privacy & Security
+                        </a>
+                        <a href="#notifications" class="settings-menu-item" data-settings="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                        <a href="#appearance" class="settings-menu-item" data-settings="appearance">
+                            <i class="fas fa-palette"></i> Appearance
+                        </a>
+                        <a href="#preferences" class="settings-menu-item" data-settings="preferences">
+                            <i class="fas fa-sliders-h"></i> Preferences
+                        </a>
+                        <a href="#blocked" class="settings-menu-item" data-settings="blocked">
+                            <i class="fas fa-ban"></i> Blocked Users
+                        </a>
+                    </div>
+                </div>
+
+                <div class="settings-content">
+                    <!-- Account Settings -->
+                    <div class="settings-section active" id="accountSettings">
+                        <h2 style="margin-bottom: 2rem;">Account Settings</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-group-title">Profile Information</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Email Address</div>
+                                    <div class="setting-description">john.doe@example.com</div>
+                                </div>
+                                <button class="btn btn-secondary">Change</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Phone Number</div>
+                                    <div class="setting-description">+880 1XXX XXXXXX</div>
+                                </div>
+                                <button class="btn btn-secondary">Change</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Password</div>
+                                    <div class="setting-description">Last changed 30 days ago</div>
+                                </div>
+                                <button class="btn btn-secondary">Change</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-group-title">Account Security</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Two-Factor Authentication</div>
+                                    <div class="setting-description">Add an extra layer of security</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Login Alerts</div>
+                                    <div class="setting-description">Get notified of new logins</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy & Security Settings -->
+                    <div class="settings-section" id="privacySettings">
+                        <h2 style="margin-bottom: 2rem;">Privacy & Security</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-group-title">Profile Privacy</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Profile Guard</div>
+                                    <div class="setting-description">Prevent screenshots and recordings</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="profileGuardToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Private Account</div>
+                                    <div class="setting-description">Approve new followers</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Show Online Status</div>
+                                    <div class="setting-description">Let others see when you're online</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-group-title">Data & Privacy</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Data Download</div>
+                                    <div class="setting-description">Download your personal data</div>
+                                </div>
+                                <button class="btn btn-secondary">Request Data</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Clear Search History</div>
+                                    <div class="setting-description">Delete all your search history</div>
+                                </div>
+                                <button class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="danger-zone">
+                            <div class="danger-title">Danger Zone</div>
+                            <div class="danger-actions">
+                                <button class="danger-btn">Deactivate Account</button>
+                                <button class="danger-btn">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Settings -->
+                    <div class="settings-section" id="notificationsSettings">
+                        <h2 style="margin-bottom: 2rem;">Notifications</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-group-title">Push Notifications</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">New Matches</div>
+                                    <div class="setting-description">Get notified about new matches</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Messages</div>
+                                    <div class="setting-description">Notify when you receive messages</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Likes & Comments</div>
+                                    <div class="setting-description">Notify about new interactions</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Settings -->
+                    <div class="settings-section" id="appearanceSettings">
+                        <h2 style="margin-bottom: 2rem;">Appearance</h2>
+                        
+                        <div class="settings-group">
+                            <div class="settings-group-title">Theme</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Dark Mode</div>
+                                    <div class="setting-description">Switch between light and dark themes</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">Auto Theme</div>
+                                    <div class="setting-description">Automatically switch based on system</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked id="autoThemeToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-group-title">Language</div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">App Language</div>
+                                    <div class="setting-description">Choose your preferred language</div>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select>
+                                        <option>English</option>
+                                        <option>Bengali</option>
+                                        <option>Hindi</option>
+                                        <option>Arabic</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Page -->
+        <div class="page-container" id="editProfilePage">
+            <h1 style="margin-bottom: 2rem;">Edit Profile</h1>
+            <div class="profile-section">
+                <form class="edit-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" value="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" value="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" value="28" min="18" max="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select required>
+                                <option value="male" selected>Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>District</label>
+                            <select required>
+                                <option value="natore" selected>Natore</option>
+                                <option value="rangpur">Rangpur</option>
+                                <option value="dhaka">Dhaka</option>
+                                <option value="chittagong">Chittagong</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Profession</label>
+                            <input type="text" value="Software Engineer" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea rows="4">Passionate about technology, photography, and outdoor adventures. Looking for someone to share life's beautiful moments with.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interests (comma separated)</label>
+                        <input type="text" value="Photography, Hiking, Coding, Music, Travel, Cooking, Reading, Fitness">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Profile Picture</label>
+                        <button type="button" class="upload-btn">
+                            <i class="fas fa-camera"></i> Upload New Photo
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Welcome to LoveConnect</h2>
+                <p>Find your perfect match in Bangladesh</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <div class="auth-divider">OR</div>
+                <button type="button" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button type="button" class="social-btn phone-btn">
+                    <i class="fas fa-phone"></i> Continue with Phone
+                </button>
+                <p class="auth-link">
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <select id="signupDistrict" required>
+                        <option value="">Select District</option>
+                        <option value="natore">Natore</option>
+                        <option value="rangpur">Rangpur</option>
+                        <option value="dhaka">Dhaka</option>
+                        <option value="chittagong">Chittagong</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <select id="signupGender" required>
+                        <option value="">Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Complete Dating App with All Features
+        class LoveConnectApp {
+            constructor() {
+                this.currentUser = null;
+                this.currentPage = 'home';
+                this.currentSettings = 'account';
+                this.isDarkMode = false;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupNavigation();
+                this.setupSettingsNavigation();
+                this.checkAuthState();
+                this.setupTheme();
+                this.loadSampleData();
+                this.setupProfileGuard();
+            }
+
+            setupEventListeners() {
+                // 3-Dot Menu
+                document.getElementById('menuBtn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggleDropdown();
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', () => {
+                    document.getElementById('dropdownMenu').classList.remove('active');
+                });
+
+                // Navigation links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = link.dataset.page;
+                        this.navigateTo(page);
+                    });
+                });
+
+                // Settings menu items
+                document.querySelectorAll('.dropdown-item[data-page]').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = item.dataset.page;
+                        this.navigateTo(page);
+                        document.getElementById('dropdownMenu').classList.remove('active');
+                    });
+                });
+
+                // Logout
+                document.getElementById('logoutBtn').addEventListener('click', () => {
+                    this.handleLogout();
+                });
+
+                // Auth forms
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+
+                document.getElementById('signupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSignup();
+                });
+
+                // Forgot password
+                document.getElementById('forgotPassword').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.handleForgotPassword();
+                });
+
+                // Theme toggles
+                document.getElementById('darkModeToggle')?.addEventListener('change', (e) => {
+                    this.toggleDarkMode(e.target.checked);
+                });
+
+                document.getElementById('autoThemeToggle')?.addEventListener('change', (e) => {
+                    this.toggleAutoTheme(e.target.checked);
+                });
+
+                // Profile guard toggle
+                document.getElementById('profileGuardToggle')?.addEventListener('change', (e) => {
+                    this.toggleProfileGuard(e.target.checked);
+                });
+
+                // Upload reel button
+                document.getElementById('uploadReelBtn')?.addEventListener('click', () => {
+                    this.showReelUploadModal();
+                });
+            }
+
+            setupNavigation() {
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    });
+                });
+            }
+
+            setupSettingsNavigation() {
+                document.querySelectorAll('.settings-menu-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const settings = item.dataset.settings;
+                        this.showSettingsSection(settings);
+                        
+                        // Update active menu item
+                        document.querySelectorAll('.settings-menu-item').forEach(i => {
+                            i.classList.remove('active');
+                        });
+                        item.classList.add('active');
+                    });
+                });
+            }
+
+            toggleDropdown() {
+                document.getElementById('dropdownMenu').classList.toggle('active');
+            }
+
+            navigateTo(page) {
+                // Hide all pages
+                document.querySelectorAll('.page-container').forEach(p => {
+                    p.classList.remove('active');
+                });
+
+                // Show target page
+                document.getElementById(`${page}Page`).classList.add('active');
+                this.currentPage = page;
+
+                // Update URL hash
+                window.location.hash = page;
+            }
+
+            showSettingsSection(section) {
+                // Hide all settings sections
+                document.querySelectorAll('.settings-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+
+                // Show target section
+                document.getElementById(`${section}Settings`).classList.add('active');
+                this.currentSettings = section;
+            }
+
+            checkAuthState() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    this.currentUser = JSON.parse(savedUser);
+                    this.showApp();
+                } else {
+                    this.showAuth();
+                }
+            }
+
+            async handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                try {
+                    // Simulate API call
+                    await this.simulateAPICall();
+                    
+                    this.currentUser = {
+                        email,
+                        name: email.split('@')[0],
+                        district: 'natore'
+                    };
+
+                    localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                    this.showApp();
+                } catch (error) {
+                    this.showError('Login failed. Please try again.');
+                }
+            }
+
+            async handleSignup() {
+                const formData = {
+                    name: document.getElementById('signupName').value,
+                    email: document.getElementById('signupEmail').value,
+                    phone: document.getElementById('signupPhone').value,
+                    district: document.getElementById('signupDistrict').value,
+                    password: document.getElementById('signupPassword').value,
+                    gender: document.getElementById('signupGender').value
+                };
+
+                try {
+                    // Simulate API call
+                    await this.simulateAPICall();
+                    
+                    this.currentUser = {
+                        email: formData.email,
+                        name: formData.name,
+                        district: formData.district,
+                        phone: formData.phone,
+                        gender: formData.gender
+                    };
+
+                    localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+                    this.showApp();
+                } catch (error) {
+                    this.showError('Signup failed. Please try again.');
+                }
+            }
+
+            handleForgotPassword() {
+                const email = prompt('Enter your email to reset password:');
+                if (email) {
+                    this.showMessage('Password reset link sent to your email!');
+                }
+            }
+
+            handleLogout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('theme');
+                localStorage.removeItem('profileGuard');
+                this.showAuth();
+            }
+
+            showAuth() {
+                document.getElementById('authModal').classList.remove('hidden');
+            }
+
+            showApp() {
+                document.getElementById('authModal').classList.add('hidden');
+                this.loadUserData();
+            }
+
+            setupTheme() {
+                const savedTheme = localStorage.getItem('theme');
+                const autoTheme = localStorage.getItem('autoTheme') === 'true';
+                
+                if (autoTheme) {
+                    this.isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                } else if (savedTheme) {
+                    this.isDarkMode = savedTheme === 'dark';
+                }
+                
+                this.applyTheme();
+                
+                // Set toggle states
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                const autoThemeToggle = document.getElementById('autoThemeToggle');
+                
+                if (darkModeToggle) darkModeToggle.checked = this.isDarkMode;
+                if (autoThemeToggle) autoThemeToggle.checked = autoTheme;
+            }
+
+            toggleDarkMode(enabled) {
+                this.isDarkMode = enabled;
+                localStorage.setItem('theme', enabled ? 'dark' : 'light');
+                this.applyTheme();
+            }
+
+            toggleAutoTheme(enabled) {
+                localStorage.setItem('autoTheme', enabled);
+                if (enabled) {
+                    this.isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    this.applyTheme();
+                }
+            }
+
+            applyTheme() {
+                if (this.isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+            }
+
+            setupProfileGuard() {
+                const profileGuardEnabled = localStorage.getItem('profileGuard') === 'true';
+                const toggle = document.getElementById('profileGuardToggle');
+                if (toggle) toggle.checked = profileGuardEnabled;
+
+                if (profileGuardEnabled) {
+                    this.enableProfileGuard();
+                }
+            }
+
+            toggleProfileGuard(enabled) {
+                localStorage.setItem('profileGuard', enabled);
+                if (enabled) {
+                    this.enableProfileGuard();
+                    this.showSecurityWarning('Profile Guard enabled. Screenshots and recordings are blocked.');
+                } else {
+                    this.disableProfileGuard();
+                    this.showMessage('Profile Guard disabled.');
+                }
+            }
+
+            enableProfileGuard() {
+                // Prevent right-click
+                document.addEventListener('contextmenu', this.preventRightClick);
+                
+                // Prevent keyboard shortcuts
+                document.addEventListener('keydown', this.preventScreenshots);
+                
+                // Add visual protection
+                this.addProtectionOverlay();
+            }
+
+            disableProfileGuard() {
+                // Remove event listeners
+                document.removeEventListener('contextmenu', this.preventRightClick);
+                document.removeEventListener('keydown', this.preventScreenshots);
+                
+                // Remove overlay
+                this.removeProtectionOverlay();
+            }
+
+            preventRightClick(e) {
+                e.preventDefault();
+                return false;
+            }
+
+            preventScreenshots(e) {
+                // Block Print Screen key
+                if (e.key === 'PrintScreen') {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                // Block Windows/Command + Print Screen
+                if ((e.metaKey || e.ctrlKey) && e.key === 'PrintScreen') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+
+            addProtectionOverlay() {
+                const overlay = document.createElement('div');
+                overlay.id = 'protection-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    background: transparent;
+                `;
+                document.body.appendChild(overlay);
+            }
+
+            removeProtectionOverlay() {
+                const overlay = document.getElementById('protection-overlay');
+                if (overlay) {
+                    overlay.remove();
+                }
+            }
+
+            loadUserData() {
+                console.log('User logged in:', this.currentUser);
+            }
+
+            loadSampleData() {
+                // Sample profiles for home page
+                this.loadSampleProfiles();
+                
+                // Sample reels
+                this.loadSampleReels();
+                
+                // Sample conversations
+                this.loadSampleConversations();
+                
+                // Sample chat messages
+                this.loadSampleMessages();
+            }
+
+            loadSampleProfiles() {
+                const profiles = [
+                    {
+                        id: 1,
+                        name: "Sarah Islam",
+                        age: 25,
+                        district: "rangpur",
+                        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop",
+                        bio: "Software engineer who loves hiking and photography",
+                        tags: ["Tech", "Outdoors", "Photography"],
+                        online: true,
+                        verified: true
+                    },
+                    {
+                        id: 2,
+                        name: "Fatima Khan",
+                        age: 22,
+                        district: "rangpur", 
+                        image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop",
+                        bio: "Medical student passionate about helping others",
+                        tags: ["Medicine", "Reading", "Travel"],
+                        online: true,
+                        verified: false
+                    },
+                    {
+                        id: 3,
+                        name: "Ayesha Rahman",
+                        age: 28,
+                        district: "natore",
+                        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop",
+                        bio: "Artist and designer creating beautiful things",
+                        tags: ["Art", "Design", "Music"],
+                        online: false,
+                        verified: true
+                    },
+                    {
+                        id: 4,
+                        name: "Maria Ahmed",
+                        age: 24,
+                        district: "dhaka",
+                        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop",
+                        bio: "Marketing professional who loves food and travel",
+                        tags: ["Marketing", "Food", "Travel"],
+                        online: true,
+                        verified: false
+                    }
+                ];
+
+                const profilesGrid = document.getElementById('profilesGrid');
+                
+                profiles.forEach(profile => {
+                    const profileCard = document.createElement('div');
+                    profileCard.className = 'profile-card';
+                    profileCard.innerHTML = `
+                        ${profile.online ? '<div class="profile-badge" style="background: var(--success-color);">Online</div>' : ''}
+                        ${profile.verified ? '<div class="profile-badge" style="right: 15px; left: auto; background: var(--warning-color);"><i class="fas fa-check"></i></div>' : ''}
+                        
+                        <img src="${profile.image}" alt="${profile.name}" class="profile-image">
+                        
+                        <div class="profile-info">
+                            <div class="profile-header">
+                                <div>
+                                    <div class="profile-name">${profile.name}, ${profile.age}</div>
+                                    <div class="profile-distance">
+                                        <i class="fas fa-map-marker-alt"></i> ${profile.district.charAt(0).toUpperCase() + profile.district.slice(1)}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-bio">${profile.bio}</div>
+                            
+                            <div class="profile-tags">
+                                ${profile.tags.map(tag => `<span class="profile-tag">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn like-btn" data-profile="${profile.id}">
+                                <i class="far fa-heart icon"></i>
+                                <span>Like</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <i class="far fa-comment icon"></i>
+                                <span>Chat</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <i class="fas fa-star icon"></i>
+                                <span>Star</span>
+                            </button>
+                            <button class="action-btn message-btn">
+                                <i class="far fa-paper-plane icon"></i>
+                                <span>Message</span>
+                            </button>
+                        </div>
+                    `;
+                    
+                    profilesGrid.appendChild(profileCard);
+                });
+            }
+
+            loadSampleReels() {
+                const reels = [
+                    {
+                        id: 1,
+                        user: {
+                            name: "Sarah Islam",
+                            avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop"
+                        },
+                        video: "https://assets.mixkit.co/videos/preview/mixkit-woman-traveling-alone-in-the-city-3971-large.mp4",
+                        likes: 1245,
+                        comments: 89,
+                        shares: 45,
+                        caption: "Exploring the beautiful streets of Rangpur! 🌆",
+                        timestamp: "2 hours ago",
+                        privacy: "public"
+                    },
+                    {
+                        id: 2,
+                        user: {
+                            name: "Fatima Khan",
+                            avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"
+                        },
+                        video: "https://assets.mixkit.co/videos/preview/mixkit-woman-cooking-in-the-kitchen-3985-large.mp4",
+                        likes: 892,
+                        comments: 67,
+                        shares: 23,
+                        caption: "Made some traditional Bangladeshi food today! 🍛",
+                        timestamp: "5 hours ago",
+                        privacy: "public"
+                    }
+                ];
+
+                const reelsFeed = document.getElementById('reelsFeed');
+                
+                reels.forEach(reel => {
+                    const reelCard = document.createElement('div');
+                    reelCard.className = 'reel-card';
+                    reelCard.innerHTML = `
+                        <div class="reel-header">
+                            <img src="${reel.user.avatar}" alt="${reel.user.name}" class="reel-user-avatar">
+                            <div class="reel-user-info">
+                                <div class="reel-user-name">${reel.user.name}</div>
+                                <div class="reel-timestamp">${reel.timestamp}</div>
+                            </div>
+                            <div class="reel-privacy-badge">
+                                ${reel.privacy === 'private' ? 'Private' : 'Public'}
+                            </div>
+                        </div>
+                        
+                        <div class="reel-video-container">
+                            <video class="reel-video" controls>
+                                <source src="${reel.video}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            
+                            <div class="reel-actions-right">
+                                <button class="reel-action-btn like-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <div class="reel-stats">${reel.likes.toLocaleString()}</div>
+                                
+                                <button class="reel-action-btn comment-btn">
+                                    <i class="far fa-comment"></i>
+                                </button>
+                                <div class="reel-stats">${reel.comments}</div>
+                                
+                                <button class="reel-action-btn share-btn">
+                                    <i class="far fa-share-square"></i>
+                                </button>
+                                <div class="reel-stats">${reel.shares}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="reel-caption">
+                            <strong>${reel.user.name}</strong> ${reel.caption}
+                        </div>
+                    `;
+                    
+                    reelsFeed.appendChild(reelCard);
+                });
+            }
+
+            loadSampleConversations() {
+                const conversations = [
+                    {
+                        id: 1,
+                        user: {
+                            name: "Sarah Islam",
+                            avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop",
+                            online: true
+                        },
+                        lastMessage: "Hey! How are you doing today?",
+                        time: "2 min ago",
+                        unread: 1
+                    },
+                    {
+                        id: 2,
+                        user: {
+                            name: "Fatima Khan",
+                            avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
+                            online: true
+                        },
+                        lastMessage: "Loved your new reel! 😍",
+                        time: "1 hour ago",
+                        unread: 0
+                    },
+                    {
+                        id: 3,
+                        user: {
+                            name: "Ayesha Rahman",
+                            avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+                            online: false
+                        },
+                        lastMessage: "We should meet sometime!",
+                        time: "3 hours ago",
+                        unread: 2
+                    }
+                ];
+
+                const conversationsList = document.getElementById('conversationsList');
+                
+                conversations.forEach(convo => {
+                    const convoItem = document.createElement('div');
+                    convoItem.className = 'conversation-item';
+                    convoItem.innerHTML = `
+                        <img src="${convo.user.avatar}" alt="${convo.user.name}" class="conversation-avatar">
+                        <div class="conversation-info">
+                            <div class="conversation-name">${convo.user.name}</div>
+                            <div class="conversation-last-message">${convo.lastMessage}</div>
+                        </div>
+                        <div class="conversation-time">${convo.time}</div>
+                        ${convo.unread > 0 ? `<div class="conversation-unread">${convo.unread}</div>` : ''}
+                    `;
+                    
+                    conversationsList.appendChild(convoItem);
+                });
+            }
+
+            loadSampleMessages() {
+                const messages = [
+                    { text: "Hi there! How are you?", sender: "received", time: "10:30 AM" },
+                    { text: "I'm good! Just exploring your profile. You seem really interesting!", sender: "sent", time: "10:31 AM" },
+                    { text: "Thank you! I saw you're from Natore too. That's awesome!", sender: "received", time: "10:32 AM" },
+                    { text: "Yes! Small world. We should meet up sometime!", sender: "sent", time: "10:33 AM" },
+                    { text: "I'd love that! Are you free this weekend?", sender: "received", time: "10:34 AM" }
+                ];
+
+                const chatMessages = document.getElementById('chatMessages');
+                
+                messages.forEach(msg => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.sender}`;
+                    messageDiv.innerHTML = `
+                        <div>${msg.text}</div>
+                        <div class="message-time">${msg.time}</div>
+                    `;
+                    
+                    chatMessages.appendChild(messageDiv);
+                });
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            showReelUploadModal() {
+                // Create upload modal
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 2000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="background: var(--surface-color); padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%;">
+                        <h2 style="margin-bottom: 1.5rem;">Upload Reel</h2>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Select Video</label>
+                            <input type="file" accept="video/*" style="width: 100%; padding: 0.75rem; border: 2px dashed var(--border-color); border-radius: 10px;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Caption</label>
+                            <textarea style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 10px; min-height: 100px;" placeholder="Add a caption..."></textarea>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Privacy</label>
+                            <div style="display: flex; gap: 1rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="radio" name="privacy" value="public" checked> Public
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="radio" name="privacy" value="private"> Private
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="radio" name="privacy" value="friends"> Friends Only
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                            <button class="btn btn-secondary" id="cancelUpload">Cancel</button>
+                            <button class="btn btn-primary" id="uploadReel">Upload</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Add event listeners
+                modal.querySelector('#cancelUpload').addEventListener('click', () => {
+                    modal.remove();
+                });
+                
+                modal.querySelector('#uploadReel').addEventListener('click', () => {
+                    this.showMessage('Reel uploaded successfully!');
+                    modal.remove();
+                });
+            }
+
+            simulateAPICall() {
+                return new Promise((resolve) => {
+                    setTimeout(resolve, 1000);
+                });
+            }
+
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+
+            showMessage(message) {
+                this.showNotification(message, 'success');
+            }
+
+            showSecurityWarning(message) {
+                this.showNotification(message, 'warning');
+            }
+
+            showNotification(message, type = 'info') {
+                const colors = {
+                    error: '#ff4444',
+                    success: '#34c759',
+                    warning: '#ff9500',
+                    info: '#007aff'
+                };
+
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: ${colors[type]};
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 3000;
+                    max-width: 300px;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+                
+                // Add CSS for animations
+                if (!document.querySelector('#notification-styles')) {
+                    const style = document.createElement('style');
+                    style.id = 'notification-styles';
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from { transform: translateX(100%); opacity: 0; }
+                            to { transform: translateX(0); opacity: 1; }
+                        }
+                        @keyframes slideOut {
+                            from { transform: translateX(0); opacity: 1; }
+                            to { transform: translateX(100%); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new LoveConnectApp();
+        });
+    </script>
+</body>
+</html>

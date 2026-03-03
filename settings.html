@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - LoveConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                LoveConnect
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="discover.html" class="nav-link" data-page="discover">
+                    <i class="fas fa-compass"></i> Discover
+                </a>
+                <a href="reels.html" class="nav-link" data-page="reels">
+                    <i class="fas fa-video"></i> Reels
+                </a>
+                <a href="messages.html" class="nav-link" data-page="messages">
+                    <i class="fas fa-comments"></i> Messages
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="profile.html" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="menu-container">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <span class="notification-badge">1</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="settings.html" class="dropdown-item active" data-page="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="edit-profile.html" class="dropdown-item" data-page="edit-profile">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </a>
+                    <a href="#premium" class="dropdown-item">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </a>
+                    <a href="#verification" class="dropdown-item">
+                        <i class="fas fa-check-circle"></i> Get Verified
+                    </a>
+                    <a href="#privacy" class="dropdown-item">
+                        <i class="fas fa-shield-alt"></i> Privacy Center
+                    </a>
+                    <a href="#help" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i> Help & Support
+                    </a>
+                    <div class="dropdown-item danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messenger Floating Button -->
+    <div class="messenger-float" id="messengerFloat">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge">5</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="settings-container">
+            <div class="settings-sidebar">
+                <div class="settings-menu">
+                    <a href="#account" class="settings-menu-item active" data-settings="account">
+                        <i class="fas fa-user-cog"></i> Account
+                    </a>
+                    <a href="#privacy" class="settings-menu-item" data-settings="privacy">
+                        <i class="fas fa-shield-alt"></i> Privacy & Security
+                    </a>
+                    <a href="#notifications" class="settings-menu-item" data-settings="notifications">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a>
+                    <a href="#appearance" class="settings-menu-item" data-settings="appearance">
+                        <i class="fas fa-palette"></i> Appearance
+                    </a>
+                </div>
+            </div>
+
+            <div class="settings-content">
+                <!-- Account Settings -->
+                <div class="settings-section active" id="accountSettings">
+                    <h2 style="margin-bottom: 2rem;">Account Settings</h2>
+                    
+                    <div class="settings-group">
+                        <div class="settings-group-title">Profile Information</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Email Address</div>
+                                <div class="setting-description">john.doe@example.com</div>
+                            </div>
+                            <button class="btn btn-secondary">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Phone Number</div>
+                                <div class="setting-description">+880 1XXXXXXXXX</div>
+                            </div>
+                            <button class="btn btn-secondary">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Password</div>
+                                <div class="setting-description">Last changed 30 days ago</div>
+                            </div>
+                            <button class="btn btn-secondary">Change</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <div class="settings-group-title">Account Security</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Two-Factor Authentication</div>
+                                <div class="setting-description">Add an extra layer of security</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Login Alerts</div>
+                                <div class="setting-description">Get notified of new logins</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security Settings -->
+                <div class="settings-section" id="privacySettings">
+                    <h2 style="margin-bottom: 2rem;">Privacy & Security</h2>
+                    
+                    <div class="settings-group">
+                        <div class="settings-group-title">Profile Privacy</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Profile Guard</div>
+                                <div class="setting-description">Prevent screenshots and recordings</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profileGuardToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Private Account</div>
+                                <div class="setting-description">Approve new followers</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Show Online Status</div>
+                                <div class="setting-description">Let others see when you're online</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <div class="settings-group-title">Data & Privacy</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Data Download</div>
+                                <div class="setting-description">Download your personal data</div>
+                            </div>
+                            <button class="btn btn-secondary">Request Data</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Clear Search History</div>
+                                <div class="setting-description">Delete all your search history</div>
+                            </div>
+                            <button class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="danger-zone">
+                        <div class="danger-title">Danger Zone</div>
+                        <div class="danger-actions">
+                            <button class="danger-btn">Deactivate Account</button>
+                            <button class="danger-btn">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Settings -->
+                <div class="settings-section" id="notificationsSettings">
+                    <h2 style="margin-bottom: 2rem;">Notifications</h2>
+                    
+                    <div class="settings-group">
+                        <div class="settings-group-title">Push Notifications</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">New Matches</div>
+                                <div class="setting-description">Get notified about new matches</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Messages</div>
+                                <div class="setting-description">Notify when you receive messages</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Likes & Comments</div>
+                                <div class="setting-description">Notify about new interactions</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appearance Settings -->
+                <div class="settings-section" id="appearanceSettings">
+                    <h2 style="margin-bottom: 2rem;">Appearance</h2>
+                    
+                    <div class="settings-group">
+                        <div class="settings-group-title">Theme</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Dark Mode</div>
+                                <div class="setting-description">Switch between light and dark themes</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="darkModeToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">Auto Theme</div>
+                                <div class="setting-description">Automatically switch based on system</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked id="autoThemeToggle">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <div class="settings-group-title">Language</div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-title">App Language</div>
+                                <div class="setting-description">Choose your preferred language</div>
+                            </div>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>English</option>
+                                    <option>Bengali</option>
+                                    <option>Hindi</option>
+                                    <option>Arabic</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Settings page navigation
+        document.querySelectorAll('.settings-menu-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const settings = item.dataset.settings;
+                
+                // Hide all sections
+                document.querySelectorAll('.settings-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(`${settings}Settings`).classList.add('active');
+                
+                // Update active menu item
+                document.querySelectorAll('.settings-menu-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

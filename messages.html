@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - LoveConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                LoveConnect
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="discover.html" class="nav-link" data-page="discover">
+                    <i class="fas fa-compass"></i> Discover
+                </a>
+                <a href="reels.html" class="nav-link" data-page="reels">
+                    <i class="fas fa-video"></i> Reels
+                </a>
+                <a href="messages.html" class="nav-link active" data-page="messages">
+                    <i class="fas fa-comments"></i> Messages
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="profile.html" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="menu-container">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <span class="notification-badge">1</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="settings.html" class="dropdown-item" data-page="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="edit-profile.html" class="dropdown-item" data-page="edit-profile">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </a>
+                    <a href="#premium" class="dropdown-item">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </a>
+                    <a href="#verification" class="dropdown-item">
+                        <i class="fas fa-check-circle"></i> Get Verified
+                    </a>
+                    <a href="#privacy" class="dropdown-item">
+                        <i class="fas fa-shield-alt"></i> Privacy Center
+                    </a>
+                    <a href="#help" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i> Help & Support
+                    </a>
+                    <div class="dropdown-item danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messenger Floating Button -->
+    <div class="messenger-float" id="messengerFloat">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge">5</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <h1 style="margin-bottom: 2rem;">Messages</h1>
+        <div class="messages-container">
+            <div class="conversations-list">
+                <div class="conversations-header">
+                    <input type="text" class="conversations-search" placeholder="Search conversations...">
+                </div>
+                <div class="conversations-scroll" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop" 
+                         alt="Sarah" class="conversation-avatar">
+                    <div class="chat-user-info">
+                        <div class="chat-user-name">Sarah Islam</div>
+                        <div class="chat-user-status">Online</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="chat-input-container">
+                    <textarea class="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                    <button class="chat-send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - LoveConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                LoveConnect
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="discover.html" class="nav-link" data-page="discover">
+                    <i class="fas fa-compass"></i> Discover
+                </a>
+                <a href="reels.html" class="nav-link" data-page="reels">
+                    <i class="fas fa-video"></i> Reels
+                </a>
+                <a href="messages.html" class="nav-link" data-page="messages">
+                    <i class="fas fa-comments"></i> Messages
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="profile.html" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="menu-container">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-ellipsis-v"></i>
+                    <span class="notification-badge">1</span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="settings.html" class="dropdown-item" data-page="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="edit-profile.html" class="dropdown-item active" data-page="edit-profile">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </a>
+                    <a href="#premium" class="dropdown-item">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </a>
+                    <a href="#verification" class="dropdown-item">
+                        <i class="fas fa-check-circle"></i> Get Verified
+                    </a>
+                    <a href="#privacy" class="dropdown-item">
+                        <i class="fas fa-shield-alt"></i> Privacy Center
+                    </a>
+                    <a href="#help" class="dropdown-item">
+                        <i class="fas fa-question-circle"></i> Help & Support
+                    </a>
+                    <div class="dropdown-item danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messenger Floating Button -->
+    <div class="messenger-float" id="messengerFloat">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-badge">5</span>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <h1 style="margin-bottom: 2rem;">Edit Profile</h1>
+        <div class="profile-section">
+            <form class="edit-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" value="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" value="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" value="28" min="18" max="80" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select required>
+                            <option value="male" selected>Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>District</label>
+                        <select required>
+                            <option value="natore" selected>Natore</option>
+                            <option value="rangpur">Rangpur</option>
+                            <option value="dhaka">Dhaka</option>
+                            <option value="chittagong">Chittagong</option>
+                            <option value="sylhet">Sylhet</option>
+                            <option value="khulna">Khulna</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Profession</label>
+                        <input type="text" value="Software Engineer" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Height</label>
+                        <input type="text" value='5\'10" (178 cm)' required>
+                    </div>
+                    <div class="form-group">
+                        <label>Religion</label>
+                        <select required>
+                            <option value="islam" selected>Islam</option>
+                            <option value="hindu">Hindu</option>
+                            <option value="buddhist">Buddhist</option>
+                            <option value="christian">Christian</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea rows="4">Passionate about technology, photography, and outdoor adventures. Looking for someone to share life's beautiful moments with.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Interests (comma separated)</label>
+                    <input type="text" value="Photography, Hiking, Coding, Music, Travel, Cooking, Reading, Fitness">
+                </div>
+
+                <div class="form-group">
+                    <label>Profile Picture</label>
+                    <button type="button" class="upload-btn">
+                        <i class="fas fa-camera"></i> Upload New Photo
+                    </button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="history.back()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.querySelector('.edit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show success message
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #34c759;
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = 'Profile updated successfully!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

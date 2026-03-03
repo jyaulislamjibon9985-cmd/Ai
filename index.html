@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveConnect - Find Your Perfect Match</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .auth-container {
+            background: var(--background-color);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--background-color);
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .auth-divider::after {
+            content: 'OR';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--background-color);
+            padding: 0 1rem;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .social-btn {
+            background: var(--background-color);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+        .social-btn:hover {
+            background: var(--surface-color);
+        }
+
+        .google-btn {
+            color: #db4437;
+        }
+
+        .phone-btn {
+            color: #34a853;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .auth-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-page-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--gradient);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page-container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2><i class="fas fa-heart"></i> LoveConnect</h2>
+                <p>Find your perfect match in Bangladesh</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                
+                <div class="auth-divider"></div>
+                
+                <button type="button" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <button type="button" class="social-btn phone-btn">
+                    <i class="fas fa-phone"></i> Continue with Phone
+                </button>
+                
+                <p class="auth-link">
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signupPhone" placeholder="+880 1XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>District</label>
+                    <select id="signupDistrict" required>
+                        <option value="">Select District</option>
+                        <option value="natore">Natore</option>
+                        <option value="rangpur">Rangpur</option>
+                        <option value="dhaka">Dhaka</option>
+                        <option value="chittagong">Chittagong</option>
+                        <option value="sylhet">Sylhet</option>
+                        <option value="khulna">Khulna</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="signupGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="signupAge" placeholder="Enter your age" min="18" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auth Page Logic
+        class AuthPage {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.setupTabButtons();
+                this.setupFormSubmission();
+                this.setupTheme();
+            }
+
+            setupTabButtons() {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const tab = btn.dataset.tab;
+                        this.switchTab(tab);
+                    });
+                });
+            }
+
+            switchTab(tab) {
+                console.log('🔄 Switching tab to:', tab);
+                // Update button states
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+
+                // Update form visibility
+                document.querySelectorAll('.auth-form').forEach(form => {
+                    form.classList.remove('active');
+                });
+                const targetForm = document.getElementById(`${tab}Form`);
+                targetForm.classList.add('active');
+                console.log('✅ Tab switched successfully');
+            }
+
+            setupFormSubmission() {
+                // Login form
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+
+                // Signup form
+                document.getElementById('signupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSignup();
+                });
+
+                // Forgot password
+                document.getElementById('forgotPassword').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.handleForgotPassword();
+                });
+            }
+
+            async handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                console.log('🔐 Login attempt with email:', email);
+
+                if (!email || !password) {
+                    console.warn('⚠️ Login validation failed - empty fields');
+                    this.showError('Please fill in all fields');
+                    return;
+                }
+
+                try {
+                    // Simulate API call
+                    await this.simulateAPICall();
+                    
+                    const user = {
+                        email,
+                        name: email.split('@')[0],
+                        district: 'natore'
+                    };
+
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    console.log('✅ Login successful for:', email);
+                    console.log('📦 User data saved to localStorage');
+                    this.showMessage('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        console.log('➡️ Redirecting to dashboard...');
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } catch (error) {
+                    console.error('❌ Login error:', error);
+                    this.showError('Login failed. Please try again.');
+                }
+            }
+
+            async handleSignup() {
+                const formData = {
+                    name: document.getElementById('signupName').value,
+                    email: document.getElementById('signupEmail').value,
+                    phone: document.getElementById('signupPhone').value,
+                    district: document.getElementById('signupDistrict').value,
+                    gender: document.getElementById('signupGender').value,
+                    age: parseInt(document.getElementById('signupAge').value),
+                    password: document.getElementById('signupPassword').value
+                };
+
+                console.log('📝 Signup attempt with email:', formData.email);
+
+                if (!formData.name || !formData.email || !formData.phone || !formData.district || !formData.gender || !formData.age || !formData.password) {
+                    console.warn('⚠️ Signup validation failed - missing fields');
+                    this.showError('Please fill in all fields');
+                    return;
+                }
+
+                if (formData.age < 18) {
+                    console.warn('⚠️ Signup validation failed - age must be 18+');
+                    this.showError('You must be at least 18 years old to sign up');
+                    return;
+                }
+
+                try {
+                    // Simulate API call
+                    await this.simulateAPICall();
+                    
+                    const user = {
+                        email: formData.email,
+                        name: formData.name,
+                        district: formData.district,
+                        phone: formData.phone,
+                        gender: formData.gender,
+                        age: formData.age
+                    };
+
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    console.log('✅ Signup successful for:', formData.email);
+                    console.log('📦 User data saved:', user);
+                    this.showMessage('Account created! Redirecting...');
+                    setTimeout(() => {
+                        console.log('➡️ Redirecting to dashboard...');
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } catch (error) {
+                    console.error('❌ Signup error:', error);
+                    this.showError('Signup failed. Please try again.');
+                }
+            }
+
+            handleForgotPassword() {
+                const email = prompt('Enter your email to reset password:');
+                if (email) {
+                    this.showMessage('Password reset link sent to your email!');
+                }
+            }
+
+            simulateAPICall() {
+                return new Promise((resolve) => {
+                    setTimeout(resolve, 1000);
+                });
+            }
+
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+
+            showMessage(message) {
+                this.showNotification(message, 'success');
+            }
+
+            showNotification(message, type = 'info') {
+                const colors = {
+                    error: '#ff4444',
+                    success: '#34c759',
+                    warning: '#ff9500',
+                    info: '#007aff'
+                };
+
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${colors[type]};
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 3000;
+                    max-width: 300px;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+                
+                if (!document.querySelector('#notification-styles')) {
+                    const style = document.createElement('style');
+                    style.id = 'notification-styles';
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from { transform: translateX(100%); opacity: 0; }
+                            to { transform: translateX(0); opacity: 1; }
+                        }
+                        @keyframes slideOut {
+                            from { transform: translateX(0); opacity: 1; }
+                            to { transform: translateX(100%); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+
+            setupTheme() {
+                const savedTheme = localStorage.getItem('theme');
+                const autoTheme = localStorage.getItem('autoTheme') === 'true';
+                
+                let isDarkMode = false;
+                if (autoTheme) {
+                    isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                } else if (savedTheme) {
+                    isDarkMode = savedTheme === 'dark';
+                }
+                
+                if (isDarkMode) {
+                    document.body.classList.add('dark-mode');
+                }
+            }
+        }
+
+        // Initialize auth page
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 LoveConnect - Authentication Page Loading...');
+            console.log('📝 Welcome to LoveConnect Dating App');
+            console.log('💡 Tip: Open Console to see debugging info');
+            new AuthPage();
+            console.log('✅ Auth page initialized successfully');
+        });
+    </script>
+</body>
+</html>
